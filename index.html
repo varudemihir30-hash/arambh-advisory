@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arambh Advisory Services LLP &mdash; Business Advisory, Ahmedabad</title>
+  <meta name="description" content="Arambh Advisory Services LLP helps founders and MSMEs register their business, achieve full compliance, and access government funding. DPIIT Recognised &middot; Ahmedabad, India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────
+       RESET & TOKENS
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:      #FAF8F3;
+      --navy:       #14213D;
+      --navy-deep:  #0B1628;
+      --gold:       #C6963C;
+      --gold-lt:    #D4A84B;
+      --gold-dim:   rgba(198,150,60,0.18);
+      --serif:      'Fraunces', Georgia, serif;
+      --sans:       'Inter', system-ui, sans-serif;
+      --glass-bg:   rgba(250,248,243,0.12);
+      --glass-border: rgba(255,255,255,0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─────────────────────────────────────────
+       CURSOR GLOW
+    ───────────────────────────────────────── */
+    #cursor-glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198,150,60,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL PROGRESS
+    ───────────────────────────────────────── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), var(--gold-lt));
+      width: 0%;
+      z-index: 10000;
+      opacity: 0.8;
+    }
+
+    /* ─────────────────────────────────────────
+       LIQUID GLASS HEADER
+    ───────────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      height: 96px;
+      /* Liquid glass */
+      background: rgba(250, 248, 243, 0.14);
+      backdrop-filter: blur(28px) saturate(1.6);
+      -webkit-backdrop-filter: blur(28px) saturate(1.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      /* Subtle top highlight */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        0 8px 32px rgba(20,33,61,0.08);
+      transition: background 0.4s ease, box-shadow 0.4s ease, height 0.4s ease, padding 0.4s ease;
+    }
+
+    header.dark-section {
+      background: rgba(11, 22, 40, 0.55);
+      border-bottom-color: rgba(198,150,60,0.2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    header.scrolled {
+      height: 72px;
+      padding: 0 64px;
+    }
+
+    /* Logo on left */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .header-logo img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      transition: height 0.3s ease, transform 0.3s ease;
+    }
+
+    header.scrolled .header-logo img {
+      height: 40px;
+    }
+
+    header.dark-section .header-logo img {
+      filter: brightness(0) invert(1);
+    }
+
+    .header-logo:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Super-texted branding wordmark in Times New Roman */
+    .header-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .header-wordmark span:first-child {
+      font-family: 'Times New Roman', Times, 'Baskerville', 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+      transition: color 0.3s ease;
+    }
+
+    header.dark-section .header-wordmark span:first-child {
+      color: var(--ivory);
+    }
+
+    .header-wordmark span:last-child {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0.6;
+      transition: color 0.3s ease, opacity 0.3s ease;
+      margin-top: 1px;
+    }
+
+    header.dark-section .header-wordmark span:last-child {
+      color: var(--ivory);
+      opacity: 0.8;
+    }
+
+    /* Menu on right */
+    .header-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s ease, color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover { opacity: 1; color: var(--navy); }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    header.dark-section .nav-link { color: var(--ivory); }
+    header.dark-section .nav-link:hover { color: var(--gold); }
+
+    .nav-begin {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--navy);
+      padding: 10px 24px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-begin:hover { background: var(--gold); }
+
+    header.dark-section .nav-begin {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    header.dark-section .nav-begin:hover { background: var(--gold-lt); }
+
+    /* ─────────────────────────────────────────
+       HERO — SPLIT LAYOUT
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 0;
+      padding-top: 96px; /* header height */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* No left hairline rule on hero */
+
+    /* ─── HERO LEFT ─── */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px clamp(24px, 4vw, 72px) 80px clamp(32px, 8vw, 120px);
+      position: relative;
+    }
+
+    /* Ascending arrow SVG (bottom-left of hero) */
+    #arrow-line {
+      position: absolute;
+      bottom: 56px;
+      left: clamp(32px, 8vw, 120px);
+      opacity: 0;
+      transition: opacity 0.6s ease 2s;
+    }
+
+    body.ready #arrow-line { opacity: 1; }
+
+    .hero-eyebrow {
+      font-size: 9.5px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 44px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+    }
+
+    body.ready .hero-eyebrow { opacity: 1; transform: translateY(0); }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5.5vw, 84px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s ease 0.6s, transform 1s ease 0.6s;
+    }
+
+    body.ready .hero-headline { opacity: 1; transform: translateY(0); }
+
+    .hero-headline em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      margin-top: 36px;
+      font-size: 12.5px;
+      line-height: 1.9;
+      color: var(--navy);
+      max-width: 40ch;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s ease 0.9s, transform 0.9s ease 0.9s;
+    }
+
+    body.ready .hero-sub { opacity: 0.5; transform: translateY(0); }
+
+    .hero-actions {
+      margin-top: 52px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease 1.1s, transform 0.8s ease 1.1s;
+    }
+
+    body.ready .hero-actions { opacity: 1; transform: translateY(0); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--navy);
+      padding: 15px 28px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover { background: var(--gold); }
+
+    .btn-ghost {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(20,33,61,0.22);
+      padding-bottom: 2px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+    .hero-credential {
+      margin-top: 48px;
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0;
+      transition: opacity 0.8s ease 1.4s;
+    }
+
+    body.ready .hero-credential { opacity: 0.28; }
+
+    /* ─── HERO RIGHT — GROWTH CHART CARD ─── */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px clamp(24px, 4vw, 72px) 80px clamp(24px, 3vw, 60px);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease 0.8s, transform 1s ease 0.8s;
+    }
+
+    body.ready .hero-right { opacity: 1; transform: translateY(0); }
+
+    /* Chart container without card wrapper effects */
+    .chart-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 4 / 4.8;
+      overflow: visible;
+      padding: 32px 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle grid lines */
+    .chart-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(20,33,61,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,33,61,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Bottom soft glow */
+    .chart-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35%;
+      background: radial-gradient(ellipse at 50% 110%, rgba(198,150,60,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .chart-top-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+      margin-bottom: 16px;
+    }
+
+    .chart-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(20,33,61,0.5);
+      font-weight: 300;
+    }
+
+    .chart-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(198,150,60,0.1);
+      border: 1px solid rgba(198,150,60,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .chart-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* SVG chart area */
+    .chart-svg-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      z-index: 2;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Milestone tooltip */
+    .milestone-tip {
+      position: absolute;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .milestone-tip-box {
+      background: rgba(250,248,243,0.09);
+      border: 1px solid rgba(198,150,60,0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 8px;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .milestone-tip-title {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      font-weight: 500;
+    }
+
+    .milestone-tip-sub {
+      font-size: 8.5px;
+      color: rgba(250,248,243,0.45);
+      margin-top: 1px;
+      letter-spacing: 0.06em;
+    }
+
+    .milestone-tip-connector {
+      width: 1px;
+      height: 10px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    /* Chart bottom stats */
+    .chart-stats {
+      position: relative;
+      z-index: 2;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(20,33,61,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .chart-stat-main {}
+
+    .chart-stat-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(20,33,61,0.4);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .chart-stat-number {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 200;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .chart-stat-number span { color: var(--gold); }
+
+    .chart-stat-note {
+      font-size: 9.5px;
+      color: rgba(20,33,61,0.35);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .chart-stat-right {
+      text-align: right;
+    }
+
+    .chart-mini-stat {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      opacity: 0.75;
+    }
+
+    .chart-mini-stat span { color: var(--gold); font-size: 14px; }
+
+    .chart-mini-label {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: rgba(20,33,61,0.35);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ─────────────────────────────────────────
+       PROOF MOMENT
+    ───────────────────────────────────────── */
+    #proof {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: clamp(80px,12vw,160px) clamp(32px,8vw,140px);
+    }
+
+    .proof-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0; transform: translateY(8px);
+    }
+
+    .proof-number {
+      font-family: var(--serif);
+      font-size: clamp(120px,22vw,260px);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      text-align: center;
+      opacity: 0; transform: translateY(32px);
+    }
+
+    .proof-unit {
+      font-family: var(--serif);
+      font-size: clamp(22px,4vw,52px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--navy);
+      margin-top: 24px;
+      opacity: 0; transform: translateY(16px);
+    }
+
+    .proof-desc {
+      margin-top: 36px;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      opacity: 0; transform: translateY(12px);
+    }
+
+    .proof-divider {
+      width: 1px; height: 80px;
+      background: var(--gold);
+      margin-top: 80px;
+      opacity: 0; transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    /* ─────────────────────────────────────────
+       SERVICES LIST
+    ───────────────────────────────────────── */
+    #services {
+      padding: clamp(100px,14vw,200px) clamp(32px,8vw,140px);
+    }
+
+    .services-header {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .services-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px,5vw,60px);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .service-list { list-style: none; border-top: 1px solid rgba(20,33,61,0.1); }
+
+    .service-item {
+      display: flex;
+      align-items: baseline;
+      gap: 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(20,33,61,0.07);
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .service-item.visible { opacity: 1; transform: none; }
+    .service-item:hover .service-title { color: var(--gold); }
+    .service-item:hover .service-arrow { opacity: 1; transform: translateX(4px); }
+
+    .service-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--navy);
+      opacity: 0.25;
+      min-width: 26px;
+    }
+
+    .service-body { flex: 1; }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: clamp(20px,2.6vw,34px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease;
+    }
+
+    .service-outcome {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--navy);
+      opacity: 0.42;
+      max-width: 52ch;
+    }
+
+    .service-arrow {
+      font-size: 18px;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    /* ─────────────────────────────────────────
+       BELIEF — DARK SECTION
+    ───────────────────────────────────────── */
+    #belief {
+      background: var(--navy);
+      min-height: 85svh;
+      display: flex;
+      align-items: center;
+      padding: clamp(100px,14vw,200px) clamp(32px,8vw,140px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #belief::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(198,150,60,0.045) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    #belief::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+      opacity: 0.35;
+    }
+
+    .belief-inner { position: relative; max-width: 940px; }
+
+    .belief-tag {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 52px;
+      opacity: 0; transform: translateY(8px);
+    }
+
+    .belief-quote {
+      font-family: var(--serif);
+      font-size: clamp(30px,4.8vw,66px);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+      opacity: 0; transform: translateY(28px);
+    }
+
+    .belief-quote em { color: var(--gold); font-style: italic; }
+
+    .belief-attribution {
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0; transform: translateY(12px);
+    }
+
+    .belief-attribution .attr-line { width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+
+    .belief-attribution span {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.38;
+    }
+
+    .trust-row {
+      margin-top: 100px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px 88px;
+      opacity: 0; transform: translateY(16px);
+    }
+
+    .trust-item { display: flex; flex-direction: column; gap: 7px; }
+
+    .trust-val {
+      font-family: var(--serif);
+      font-size: clamp(28px,3.6vw,46px);
+      font-weight: 300;
+      color: var(--ivory);
+      letter-spacing: -0.02em;
+    }
+
+    .trust-val span { color: var(--gold); }
+
+    .trust-lbl {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.32;
+    }
+
+    /* ─────────────────────────────────────────
+       CONTACT SECTION
+    ───────────────────────────────────────── */
+    #contact {
+      min-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(100px,14vw,200px) clamp(32px,8vw,140px);
+      position: relative;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: clamp(32px,8vw,140px);
+      right: clamp(32px,8vw,140px);
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .contact-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 52px;
+      opacity: 0; transform: translateY(8px);
+    }
+
+    .contact-headline {
+      font-family: var(--serif);
+      font-size: clamp(36px,6.5vw,88px);
+      font-weight: 300;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      max-width: 18ch;
+      opacity: 0; transform: translateY(24px);
+    }
+
+    .contact-actions {
+      margin-top: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      opacity: 0; transform: translateY(16px);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 36px;
+      border: 1px solid rgba(20,33,61,0.18);
+      text-decoration: none;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .contact-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(198,150,60,0.04); }
+
+    .contact-link.whatsapp { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+    .contact-link.whatsapp:hover { background: var(--gold); border-color: var(--gold); }
+
+    .contact-meta {
+      margin-top: 80px;
+      opacity: 0; transform: translateY(12px);
+    }
+
+    .contact-meta p { font-size: 12px; color: var(--navy); opacity: 0.38; line-height: 2; }
+    .contact-meta a { color: inherit; text-decoration: none; }
+
+    /* ─────────────────────────────────────────
+       FOOTER — PREMIUM (NAVY THEMED - RESTORED)
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--navy-deep);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* Dot texture */
+    footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(198,150,60,0.035) 1px, transparent 0);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    /* Top gold hairline */
+    footer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      opacity: 0.35;
+    }
+
+    .footer-hero {
+      position: relative;
+      text-align: center;
+      padding: 110px 40px 80px;
+      z-index: 1;
+    }
+
+    .footer-big-text {
+      font-family: var(--serif);
+      font-size: clamp(52px, 10vw, 140px);
+      font-weight: 200;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .footer-big-text em {
+      font-style: italic;
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    /* Overlay the text so it's more visible */
+    .footer-tagline-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .footer-tagline {
+      font-family: var(--serif);
+      font-size: clamp(40px, 7.5vw, 108px);
+      font-weight: 200;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .footer-tagline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .footer-logo-monogram {
+      height: 80px;
+      width: auto;
+      object-fit: contain;
+      margin-top: 24px;
+      filter: brightness(0) invert(1);
+      opacity: 0.55;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .footer-logo-monogram:hover {
+      transform: scale(1.05);
+      opacity: 0.85;
+    }
+
+    .footer-gold-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+      margin: 0 auto;
+    }
+
+    .footer-logo-icon {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Glass wordmark pill — replaces the broken image box */
+    .footer-glass-wordmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 44px;
+      background: rgba(20, 33, 61, 0.04);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(198, 150, 60, 0.22);
+      border-radius: 60px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 16px 40px rgba(20,33,61,0.06),
+        0 0 0 1px rgba(198,150,60,0.1);
+      transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      cursor: default;
+    }
+
+    .footer-glass-wordmark:hover {
+      background: rgba(20, 33, 61, 0.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.5),
+        0 24px 56px rgba(20,33,61,0.08),
+        0 0 0 1px rgba(198,150,60,0.2);
+      transform: translateY(-2px);
+    }
+
+    .footer-glass-name {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.2;
+      gap: 3px;
+    }
+
+    .footer-glass-name span:first-child {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+
+    .footer-glass-name span:last-child {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .footer-gold-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+      margin: 0 auto;
+    }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      padding: 44px clamp(32px, 6vw, 100px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-name {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--ivory);
+      opacity: 0.9;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-legal {
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      color: var(--ivory);
+      opacity: 0.6;
+    }
+
+
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL UTILITY
+    ───────────────────────────────────────── */
+    .reveal {
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .reveal.visible { opacity: 1 !important; transform: none !important; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 96px;
+      }
+
+      .hero-left { padding: 72px 28px 48px; }
+      .hero-right { padding: 0 28px 72px; }
+
+      #hero::before { display: none; }
+      #arrow-line { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0 24px; height: 72px; }
+      .header-logo img { height: 38px; }
+      .header-wordmark span:first-child { font-size: 18px; }
+      .header-wordmark span:last-child { font-size: 8px; letter-spacing: 0.18em; }
+      .header-menu { gap: 16px; }
+      .nav-link { font-size: 11px; }
+
+      #services { padding: 72px 24px; }
+      #belief { padding: 80px 24px; }
+      #contact { padding: 80px 24px; }
+      #proof { padding: 80px 24px; }
+      #contact::before { left: 24px; right: 24px; }
+
+      footer { }
+      .footer-bottom { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+      .footer-legal { order: 3; }
+
+      .service-arrow { display: none; }
+      .trust-row { gap: 36px 48px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 18px; }
+    }
+
+    @media (max-width: 560px) {
+      .header-menu { gap: 12px; }
+      .nav-link:not(:last-child) { display: none; }
+    }
+
+    ::selection { background: rgba(198,150,60,0.16); color: var(--navy); }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       LIQUID GLASS HEADER
+  ══════════════════════════════════════════ -->
+  <header id="site-header" role="banner">
+    <a href="#hero" class="header-logo" aria-label="Arambh Advisory — Home">
+      <img src="arambh-icon-only.png" alt="Arambh monogram" />
+      <div class="header-wordmark">
+        <span>Arambh Advisory</span>
+        <span>Services LLP</span>
+      </div>
+    </a>
+
+    <!-- Right Menu -->
+    <nav class="header-menu" role="navigation" aria-label="Primary navigation">
+      <a href="#hero"     class="nav-link" id="nav-home">Home</a>
+      <a href="#services" class="nav-link" id="nav-services">Services</a>
+      <a href="#proof"    class="nav-link" id="nav-why">Why Us</a>
+      <a href="#belief"   class="nav-link" id="nav-about">About</a>
+      <a href="#contact"  class="nav-link" id="nav-contact">Contact</a>
+      <a href="https://wa.me/918866556327" target="_blank" rel="noopener noreferrer" class="nav-begin" id="nav-begin-btn">Begin</a>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       HERO — SPLIT: TEXT LEFT / CHART RIGHT
+  ══════════════════════════════════════════ -->
+  <section id="hero" aria-labelledby="hero-h1">
+
+    <!-- LEFT: Headline & CTAs -->
+    <div class="hero-left">
+      <p class="hero-eyebrow" aria-hidden="true">Arambh &mdash; The Beginning</p>
+
+      <h1 class="hero-headline" id="hero-h1">
+        Every business<br />begins somewhere.<br /><em>We make sure</em><br />it begins right.
+      </h1>
+
+      <p class="hero-sub">
+        One team. Every compliance. From registration to funding &mdash; we handle the foundation so you can build what matters.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/918866556327" target="_blank" rel="noopener noreferrer"
+           class="btn-primary" id="hero-whatsapp-btn">
+          Start your journey
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#services" class="btn-ghost" id="hero-learn-btn">See what we do</a>
+      </div>
+
+      <!-- Credential text removed per request -->
+
+      <!-- Ascending gold arrow SVG -->
+      <div id="arrow-line" aria-hidden="true">
+        <svg width="2" height="180" viewBox="0 0 2 180" fill="none">
+          <line id="ascending-stroke" x1="1" y1="180" x2="1" y2="0" stroke="#C6963C" stroke-width="1"
+                stroke-dasharray="180" stroke-dashoffset="180" />
+          <polygon id="arrowhead" points="1,0 -5,14 7,14" fill="#C6963C" opacity="0" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT: Growth Chart Card -->
+    <div class="hero-right">
+      <div class="chart-card" role="img" aria-label="Business growth chart showing milestones from registration to scaling">
+
+        <div class="chart-top-bar">
+          <span class="chart-label">Business Growth Trajectory</span>
+          <div class="chart-badge">
+            <div class="chart-badge-dot"></div>
+            Live Progress
+          </div>
+        </div>
+
+        <div class="chart-svg-wrap" id="chart-wrap">
+          <!-- SVG is injected by JS for precise positioning -->
+        </div>
+
+        <div class="chart-stats">
+          <div class="chart-stat-main">
+            <p class="chart-stat-label">Businesses Scaled</p>
+            <p class="chart-stat-number" id="stat-count">100<span>+</span></p>
+            <p class="chart-stat-note">Founders who trusted us first</p>
+          </div>
+          <div class="chart-stat-right">
+            <p class="chart-mini-stat">&#8377;50<span>L+</span></p>
+            <p class="chart-mini-label">Funding secured</p>
+            <p class="chart-mini-stat" style="margin-top:10px">3<span>days</span></p>
+            <p class="chart-mini-label">GST registration</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PROOF MOMENT
+  ══════════════════════════════════════════ -->
+  <section id="proof" aria-labelledby="proof-num">
+    <p class="proof-label reveal">The benchmark</p>
+    <p class="proof-number reveal" id="proof-num" aria-label="3 days">3</p>
+    <p class="proof-unit reveal">days</p>
+    <p class="proof-desc reveal">GST registration. From application to certificate.</p>
+    <div class="proof-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES LIST
+  ══════════════════════════════════════════ -->
+  <section id="services" aria-labelledby="services-h2">
+    <div class="services-header">
+      <span class="section-num reveal" aria-hidden="true">02</span>
+      <h2 class="reveal" id="services-h2">What we do<br />for you.</h2>
+    </div>
+    <ul class="service-list" role="list">
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">01</span>
+        <div class="service-body">
+          <p class="service-title">Your business, registered.</p>
+          <p class="service-outcome">Company incorporation, LLP formation, or proprietorship &mdash; done correctly, the first time.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">02</span>
+        <div class="service-body">
+          <p class="service-title">Compliant from day one.</p>
+          <p class="service-outcome">GST registration, income tax filing, and ongoing compliance &mdash; zero penalties, zero stress.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">03</span>
+        <div class="service-body">
+          <p class="service-title">Recognised by the government.</p>
+          <p class="service-outcome">DPIIT Startup India recognition &mdash; unlocking tax exemptions, IP protection, and credibility that opens doors.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">04</span>
+        <div class="service-body">
+          <p class="service-title">Capital when you need it.</p>
+          <p class="service-outcome">Government loan schemes, MSME funding, and grant access &mdash; &#8377;50L+ already secured for our clients.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">05</span>
+        <div class="service-body">
+          <p class="service-title">Present where it counts.</p>
+          <p class="service-outcome">A professional digital identity &mdash; website, GST-compliant invoicing, trademark &mdash; so you show up seriously.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+      <li class="service-item" role="listitem">
+        <span class="service-num" aria-hidden="true">06</span>
+        <div class="service-body">
+          <p class="service-title">Strategy, not just paperwork.</p>
+          <p class="service-outcome">From licensing to growth planning &mdash; one advisory relationship that scales with your ambition.</p>
+        </div>
+        <span class="service-arrow" aria-hidden="true">&#8594;</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       BELIEF / DARK SECTION
+  ══════════════════════════════════════════ -->
+  <section id="belief" aria-labelledby="belief-q">
+    <div class="belief-inner">
+      <p class="belief-tag reveal">Our conviction</p>
+      <blockquote class="belief-quote reveal" id="belief-q">
+        The founders who build India&rsquo;s future deserve a start as&nbsp;<em>precise</em>&nbsp;as their ambition.
+      </blockquote>
+      <div class="belief-attribution reveal">
+        <div class="attr-line"></div>
+        <span>Arambh Advisory Services LLP &middot; Ahmedabad</span>
+      </div>
+      <div class="trust-row reveal">
+        <div class="trust-item">
+          <p class="trust-val">100<span>+</span></p>
+          <p class="trust-lbl">Businesses started right</p>
+        </div>
+        <div class="trust-item">
+          <p class="trust-val">&#8377;50<span>L+</span></p>
+          <p class="trust-lbl">In funding secured</p>
+        </div>
+        <div class="trust-item">
+          <p class="trust-val"><span>Zero</span></p>
+          <p class="trust-lbl">Hidden charges, ever</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contact-h2">
+    <p class="contact-label reveal">Let&rsquo;s begin</p>
+    <h2 class="contact-headline reveal" id="contact-h2">
+      Your business<br />starts with<br />one conversation.
+    </h2>
+    <div class="contact-actions reveal">
+      <a href="https://wa.me/918866556327" target="_blank" rel="noopener noreferrer"
+         class="contact-link whatsapp" id="contact-whatsapp-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp us
+      </a>
+      <a href="tel:+918866556327" class="contact-link" id="contact-call-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        +91 88665 56327
+      </a>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PREMIUM FOOTER
+  ══════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-hero">
+      <!-- Ghost layered big text -->
+      <p class="footer-big-text" aria-hidden="true">Your Business in Growth</p>
+
+      <!-- Actual readable tagline on top -->
+      <div class="footer-tagline-wrap">
+        <h2 class="footer-tagline">
+          Your Business<br /><em>in Growth</em>
+        </h2>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-name">Arambh Advisory Services LLP</span>
+      <p class="footer-legal">&copy; 2025 Arambh Advisory Services LLP &middot; Ahmedabad, India</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── Cursor glow ─────────────────────────────────────────── */
+    var glow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', function(e) {
+      glow.style.transform = 'translate(calc(' + e.clientX + 'px - 50%), calc(' + e.clientY + 'px - 50%))';
+    });
+    document.addEventListener('mouseleave', function() { glow.style.opacity = '0'; });
+    document.addEventListener('mouseenter', function() { glow.style.opacity = '1'; });
+
+    /* ── Scroll progress + header dark mode ──────────────────── */
+    var progressBar = document.getElementById('progress');
+    var siteHeader  = document.getElementById('site-header');
+    var belief      = document.getElementById('belief');
+    var beliefTop, beliefBot;
+
+    function updateLayout() {
+      var rect = belief.getBoundingClientRect();
+      beliefTop = rect.top + window.scrollY;
+      beliefBot = rect.bottom + window.scrollY;
+    }
+
+    window.addEventListener('scroll', function() {
+      var sy = window.scrollY;
+      var total = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = ((sy / total) * 100) + '%';
+
+      // Shrink header on scroll
+      if (sy > 80) {
+        siteHeader.classList.add('scrolled');
+      } else {
+        siteHeader.classList.remove('scrolled');
+      }
+
+      // Dark header when over dark section
+      if (sy + 36 >= beliefTop && sy + 36 <= beliefBot) {
+        siteHeader.classList.add('dark-section');
+      } else {
+        siteHeader.classList.remove('dark-section');
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateLayout);
+
+    /* ── Page load ───────────────────────────────────────────── */
+    window.addEventListener('load', function() {
+      document.body.classList.add('ready');
+      updateLayout();
+      buildChart();
+      animateArrow();
+    });
+
+    /* ── Ascending arrow animation ───────────────────────────── */
+    function animateArrow() {
+      var line = document.getElementById('ascending-stroke');
+      var head = document.getElementById('arrowhead');
+      if (!line) return;
+      setTimeout(function() {
+        var start = null, dur = 1800;
+        function tick(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var ease = p < 0.5 ? 8*p*p*p*p : 1 - Math.pow(-2*p + 2, 4) / 2;
+          line.style.strokeDashoffset = 180 * (1 - ease);
+          if (p < 1) { requestAnimationFrame(tick); }
+          else { head.style.opacity = '1'; head.style.transition = 'opacity 0.4s ease'; }
+        }
+        requestAnimationFrame(tick);
+      }, 1400);
+    }
+
+    /* ── Build the growth chart SVG ──────────────────────────── */
+    function buildChart() {
+      var wrap = document.getElementById('chart-wrap');
+      if (!wrap) return;
+
+      var W = wrap.offsetWidth || 460;
+      var H = wrap.offsetHeight || 300;
+      if (H < 80) H = 200;
+
+      // Milestones: [t (0–1), val (0–1), label, sublabel, tipSide]
+      var milestones = [
+        { t: 0.0,  v: 0.80, label: 'Registration',  sub: 'Company formed',        side: 'above' },
+        { t: 0.22, v: 0.52, label: 'GST & Tax',      sub: 'Fully compliant',        side: 'below' },
+        { t: 0.42, v: 0.22, label: 'DPIIT',          sub: 'Govt recognised',        side: 'above' },
+        { t: 0.62, v: 0.38, label: 'Funding',        sub: '&#8377;50L+ secured',    side: 'below' },
+        { t: 0.80, v: 0.15, label: 'Digital',        sub: 'Brand & web live',       side: 'above' },
+        { t: 1.00, v: 0.05, label: 'Growth',         sub: 'Scale with strategy',    side: 'below' }
+      ];
+
+      // Convert to pixel coordinates (invert v so 0=bottom, 1=top)
+      var pad = { top: 48, right: 12, bottom: 16, left: 12 };
+      var pw = W - pad.left - pad.right;
+      var ph = H - pad.top - pad.bottom;
+
+      function px(m) { return pad.left + m.t * pw; }
+      function py(m) { return pad.top + m.v * ph; }
+
+      // Build smooth cubic bezier path through milestones
+      var pts = milestones.map(function(m) { return [px(m), py(m)]; });
+
+      function catmullPath(pts) {
+        var d = 'M ' + pts[0][0] + ' ' + pts[0][1];
+        for (var i = 0; i < pts.length - 1; i++) {
+          var p0 = pts[Math.max(i-1, 0)];
+          var p1 = pts[i];
+          var p2 = pts[i+1];
+          var p3 = pts[Math.min(i+2, pts.length-1)];
+          var cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+          var cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+          var cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+          var cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ' C ' + cp1x + ' ' + cp1y + ' ' + cp2x + ' ' + cp2y + ' ' + p2[0] + ' ' + p2[1];
+        }
+        return d;
+      }
+
+      var pathD = catmullPath(pts);
+      var lastPt = pts[pts.length - 1];
+
+      // Build fill path (close to bottom)
+      var fillD = pathD + ' L ' + lastPt[0] + ' ' + (H - pad.bottom) + ' L ' + pad.left + ' ' + (H - pad.bottom) + ' Z';
+
+      var svgNS = 'http://www.w3.org/2000/svg';
+
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+      // Defs
+      var defs = document.createElementNS(svgNS, 'defs');
+
+      // Gold gradient for fill
+      var fillGrad = document.createElementNS(svgNS, 'linearGradient');
+      fillGrad.setAttribute('id', 'fillGrad');
+      fillGrad.setAttribute('x1', '0'); fillGrad.setAttribute('y1', '0');
+      fillGrad.setAttribute('x2', '0'); fillGrad.setAttribute('y2', '1');
+      var fs1 = document.createElementNS(svgNS, 'stop');
+      fs1.setAttribute('offset', '0%');
+      fs1.setAttribute('stop-color', '#C6963C');
+      fs1.setAttribute('stop-opacity', '0.18');
+      var fs2 = document.createElementNS(svgNS, 'stop');
+      fs2.setAttribute('offset', '100%');
+      fs2.setAttribute('stop-color', '#C6963C');
+      fs2.setAttribute('stop-opacity', '0');
+      fillGrad.appendChild(fs1);
+      fillGrad.appendChild(fs2);
+
+      // Glow filter
+      var filter = document.createElementNS(svgNS, 'filter');
+      filter.setAttribute('id', 'lineGlow');
+      filter.setAttribute('x', '-20%'); filter.setAttribute('y', '-20%');
+      filter.setAttribute('width', '140%'); filter.setAttribute('height', '140%');
+      var fBlur = document.createElementNS(svgNS, 'feGaussianBlur');
+      fBlur.setAttribute('in', 'SourceGraphic');
+      fBlur.setAttribute('stdDeviation', '3');
+      fBlur.setAttribute('result', 'blur');
+      var fMerge = document.createElementNS(svgNS, 'feMerge');
+      var fmn1 = document.createElementNS(svgNS, 'feMergeNode');
+      fmn1.setAttribute('in', 'blur');
+      var fmn2 = document.createElementNS(svgNS, 'feMergeNode');
+      fmn2.setAttribute('in', 'SourceGraphic');
+      fMerge.appendChild(fmn1); fMerge.appendChild(fmn2);
+      filter.appendChild(fBlur); filter.appendChild(fMerge);
+
+      // Dot glow filter
+      var dotFilter = document.createElementNS(svgNS, 'filter');
+      dotFilter.setAttribute('id', 'dotGlow');
+      var dfBlur = document.createElementNS(svgNS, 'feGaussianBlur');
+      dfBlur.setAttribute('in', 'SourceGraphic');
+      dfBlur.setAttribute('stdDeviation', '5');
+      dotFilter.appendChild(dfBlur);
+
+      defs.appendChild(fillGrad);
+      defs.appendChild(filter);
+      defs.appendChild(dotFilter);
+      svg.appendChild(defs);
+
+      // Fill area
+      var fillPath = document.createElementNS(svgNS, 'path');
+      fillPath.setAttribute('d', fillD);
+      fillPath.setAttribute('fill', 'url(#fillGrad)');
+      fillPath.setAttribute('opacity', '0');
+      svg.appendChild(fillPath);
+
+      // Main line (glow copy)
+      var glowLine = document.createElementNS(svgNS, 'path');
+      glowLine.setAttribute('d', pathD);
+      glowLine.setAttribute('fill', 'none');
+      glowLine.setAttribute('stroke', '#C6963C');
+      glowLine.setAttribute('stroke-width', '3');
+      glowLine.setAttribute('opacity', '0.35');
+      glowLine.setAttribute('filter', 'url(#lineGlow)');
+      svg.appendChild(glowLine);
+
+      // Main line sharp
+      var mainLine = document.createElementNS(svgNS, 'path');
+      mainLine.setAttribute('d', pathD);
+      mainLine.setAttribute('fill', 'none');
+      mainLine.setAttribute('stroke', '#C6963C');
+      mainLine.setAttribute('stroke-width', '1.5');
+      mainLine.setAttribute('stroke-linecap', 'round');
+      mainLine.setAttribute('stroke-linejoin', 'round');
+      var totalLen = mainLine.getTotalLength ? 999 : 999;
+      mainLine.setAttribute('stroke-dasharray', '9999');
+      mainLine.setAttribute('stroke-dashoffset', '9999');
+      svg.appendChild(mainLine);
+
+      // Milestone dots & labels
+      milestones.forEach(function(m, i) {
+        var x = px(m), y = py(m);
+
+        // Outer glow ring
+        var glowRing = document.createElementNS(svgNS, 'circle');
+        glowRing.setAttribute('cx', x); glowRing.setAttribute('cy', y);
+        glowRing.setAttribute('r', '10');
+        glowRing.setAttribute('fill', 'rgba(198,150,60,0.12)');
+        glowRing.setAttribute('opacity', '0');
+        svg.appendChild(glowRing);
+
+        // White rim
+        var rimCircle = document.createElementNS(svgNS, 'circle');
+        rimCircle.setAttribute('cx', x); rimCircle.setAttribute('cy', y);
+        rimCircle.setAttribute('r', '5');
+        rimCircle.setAttribute('fill', '#F5F3EE');
+        rimCircle.setAttribute('stroke', '#C6963C');
+        rimCircle.setAttribute('stroke-width', '1.5');
+        rimCircle.setAttribute('opacity', '0');
+        svg.appendChild(rimCircle);
+
+        // Inner dot
+        var innerDot = document.createElementNS(svgNS, 'circle');
+        innerDot.setAttribute('cx', x); innerDot.setAttribute('cy', y);
+        innerDot.setAttribute('r', '2.5');
+        innerDot.setAttribute('fill', '#C6963C');
+        innerDot.setAttribute('opacity', '0');
+        svg.appendChild(innerDot);
+
+        // Label group
+        var labelGroup = document.createElementNS(svgNS, 'g');
+        labelGroup.setAttribute('opacity', '0');
+
+        var connectorLen = m.side === 'above' ? -22 : 22;
+        var connLine = document.createElementNS(svgNS, 'line');
+        connLine.setAttribute('x1', x); connLine.setAttribute('y1', y + (m.side === 'above' ? -6 : 6));
+        connLine.setAttribute('x2', x); connLine.setAttribute('y2', y + connectorLen);
+        connLine.setAttribute('stroke', '#C6963C');
+        connLine.setAttribute('stroke-width', '0.8');
+        connLine.setAttribute('stroke-dasharray', '2,2');
+        connLine.setAttribute('opacity', '0.5');
+        labelGroup.appendChild(connLine);
+
+        var labelY = m.side === 'above' ? y + connectorLen - 22 : y + connectorLen + 10;
+        var titleEl = document.createElementNS(svgNS, 'text');
+        titleEl.setAttribute('x', x);
+        titleEl.setAttribute('y', labelY);
+        titleEl.setAttribute('text-anchor', 'middle');
+        titleEl.setAttribute('font-size', '14');
+        titleEl.setAttribute('font-family', 'Inter, sans-serif');
+        titleEl.setAttribute('font-weight', '400');
+        titleEl.setAttribute('fill', '#C6963C');
+        titleEl.setAttribute('letter-spacing', '1.2');
+        titleEl.textContent = m.label.toUpperCase();
+        labelGroup.appendChild(titleEl);
+
+        var subEl = document.createElementNS(svgNS, 'text');
+        subEl.setAttribute('x', x);
+        subEl.setAttribute('y', labelY + 16);
+        subEl.setAttribute('text-anchor', 'middle');
+        subEl.setAttribute('font-size', '11.5');
+        subEl.setAttribute('font-family', 'Inter, sans-serif');
+        subEl.setAttribute('fill', 'rgba(20,33,61,0.45)');
+        subEl.textContent = m.sub.replace('&#8377;', '₹');
+        labelGroup.appendChild(subEl);
+
+        svg.appendChild(labelGroup);
+
+        // Store refs for animation
+        m._rim = rimCircle;
+        m._inner = innerDot;
+        m._glow = glowRing;
+        m._label = labelGroup;
+      });
+
+      wrap.appendChild(svg);
+
+      // ── Animate the chart on scroll ──────────────────────────
+      var chartAnimated = false;
+      var chartIO = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !chartAnimated) {
+            chartAnimated = true;
+            animateChart(mainLine, fillPath, milestones);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      chartIO.observe(wrap);
+
+      // Also trigger immediately since hero is above fold
+      setTimeout(function() {
+        if (!chartAnimated) {
+          chartAnimated = true;
+          animateChart(mainLine, fillPath, milestones);
+        }
+      }, 1600);
+    }
+
+    function animateChart(mainLine, fillPath, milestones) {
+      var totalLen = 9999;
+      // Try to get actual path length
+      try { totalLen = mainLine.getTotalLength(); } catch(e) { totalLen = 900; }
+
+      mainLine.setAttribute('stroke-dasharray', totalLen);
+      mainLine.setAttribute('stroke-dashoffset', totalLen);
+
+      var dur = 2400;
+      var start = null;
+
+      function tick(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var ease = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2;
+
+        mainLine.setAttribute('stroke-dashoffset', totalLen * (1 - ease));
+        fillPath.setAttribute('opacity', (ease * 0.9).toString());
+
+        // Reveal milestones progressively
+        milestones.forEach(function(m, i) {
+          var threshold = i / (milestones.length - 1);
+          var alpha = Math.max(0, Math.min(1, (ease - threshold * 0.8) / 0.15));
+          m._rim.setAttribute('opacity', alpha);
+          m._inner.setAttribute('opacity', alpha);
+          m._glow.setAttribute('opacity', alpha * 0.6);
+          m._label.setAttribute('opacity', alpha);
+        });
+
+        if (p < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    /* ── IntersectionObserver for scroll reveals ─────────────── */
+    var allReveal = document.querySelectorAll('.reveal, .service-item');
+
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+
+    var divider = document.querySelector('.proof-divider');
+    var divIo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          divider.style.opacity = '1';
+          divider.style.transform = 'scaleY(1)';
+          divider.style.transition = 'opacity 0.8s ease 0.3s, transform 1s cubic-bezier(0.16,1,0.3,1) 0.3s';
+          divIo.unobserve(divider);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    allReveal.forEach(function(el) { io.observe(el); });
+    if (divider) divIo.observe(divider);
+
+    /* Service stagger */
+    document.querySelectorAll('.service-item').forEach(function(el, i) {
+      el.style.transitionDelay = (i * 0.07) + 's';
+    });
+
+    /* Hero headline parallax */
+    var hh = document.querySelector('.hero-headline');
+    window.addEventListener('scroll', function() {
+      if (hh && window.scrollY < window.innerHeight) {
+        hh.style.transform = 'translateY(' + (window.scrollY * 0.06) + 'px)';
+      }
+    }, { passive: true });
+
+    /* Proof count-up */
+    var proofNum = document.getElementById('proof-num');
+    var counted = false;
+    var proofIo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          var n = 0;
+          function step() { proofNum.textContent = ++n; if (n < 3) setTimeout(step, 160); }
+          setTimeout(step, 200);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    if (proofNum) proofIo.observe(proofNum);
+
+    /* Smooth anchor scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>

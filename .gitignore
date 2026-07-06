@@ -1,0 +1,12 @@
+# Ignore raw logo files and temporary assets
+*.jpg
+arambh-gold-3d.png
+arambh-gold-3d-transparent.png
+arambh-icon.png
+arambh-logo-transparent.png
+arambh-monogram-clean.png
+arambh-monogram-transparent.png
+arambh-new-logo1.png
+arambh-new-logo2.png
+arambh-new-logo3.png
+.DS_Store
